@@ -53,23 +53,21 @@ export default function MultiAgent() {
       })}
 
       {/* the agents */}
-      <Node anchor={MAIN} main icon="🧭" title="Main agent" role="Holds the goal, delegates work, decides what to do next" />
-      <Node anchor={ADVISOR} icon="🧠" title="Advisor agent" role="Reviews the plan, flags risks, suggests alternatives" />
-      <Node anchor={RESEARCH} icon="🔎" title="Research agent" role="Searches the literature and data, gathers evidence" />
-      <Node anchor={CONSOLIDATE} icon="🗂️" title="Consolidation agent" role="Merges scattered results into one clean summary" />
+      <Node anchor={MAIN} main title="Main agent" role="Holds the goal, delegates work, decides what to do next" />
+      <Node anchor={ADVISOR} title="Advisor agent" role="Reviews the plan, flags risks, suggests alternatives" />
+      <Node anchor={RESEARCH} title="Research agent" role="Searches the literature and data, gathers evidence" />
+      <Node anchor={CONSOLIDATE} title="Consolidation agent" role="Merges scattered results into one clean summary" />
     </div>
   );
 }
 
 function Node({
   anchor,
-  icon,
   title,
   role,
   main = false,
 }: {
   anchor: Anchor;
-  icon: string;
   title: string;
   role: string;
   main?: boolean;
@@ -79,7 +77,6 @@ function Node({
       className={`ma-node ${main ? "is-main" : ""}`}
       style={{ left: `${anchor.x}%`, top: `${anchor.y}%` }}
     >
-      <div className="ma-icon">{icon}</div>
       <div className="ma-title">{title}</div>
       <div className="ma-role">{role}</div>
     </div>

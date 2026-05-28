@@ -1,5 +1,6 @@
 /* ============================================================
    Deck framework — the 16:9 stage, chrome, transitions
+   Restrained academic style: ink on paper, one accent.
    ============================================================ */
 
 .deck {
@@ -7,10 +8,7 @@
   inset: 0;
   display: grid;
   place-items: center;
-  background:
-    radial-gradient(1200px 700px at 70% -10%, rgba(94, 200, 216, 0.10), transparent 60%),
-    radial-gradient(1000px 600px at 10% 110%, rgba(177, 140, 240, 0.10), transparent 60%),
-    var(--bg);
+  background: var(--bg);
   overflow: hidden;
 }
 
@@ -20,32 +18,26 @@
   width: 1280px;
   height: 720px;
   transform-origin: center center;
-  background: var(--bg);
+  background: var(--paper);
   border: 1px solid var(--line);
-  border-radius: 14px;
-  box-shadow: 0 40px 120px -30px rgba(0, 0, 0, 0.8);
+  border-radius: 18px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3), 0 30px 70px -30px rgba(0, 0, 0, 0.7);
   overflow: hidden;
 }
 
 .slide {
   position: absolute;
   inset: 0;
-  padding: 64px 72px;
+  padding: 70px 84px 64px;
   display: flex;
   flex-direction: column;
   opacity: 0;
   pointer-events: none;
-  transform: translateY(14px) scale(0.995);
-  transition: opacity 0.45s ease, transform 0.45s ease;
+  transition: opacity 0.28s ease;
 }
 .slide.is-active {
   opacity: 1;
   pointer-events: auto;
-  transform: none;
-}
-.slide.is-active .anim {
-  opacity: 1;
-  transform: none;
 }
 
 /* the content wrapper inside each slide fills the stage */
@@ -56,91 +48,84 @@
   min-height: 0;
 }
 
-/* staggered entrance for elements marked .anim */
+/* gentle, non-flashy entrance */
 .anim {
   opacity: 0;
-  transform: translateY(16px);
-  transition: opacity 0.5s ease, transform 0.5s ease;
+  transform: translateY(6px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
 }
-.slide.is-active .anim:nth-child(1) { transition-delay: 0.05s; }
-.slide.is-active .anim:nth-child(2) { transition-delay: 0.12s; }
-.slide.is-active .anim:nth-child(3) { transition-delay: 0.19s; }
-.slide.is-active .anim:nth-child(4) { transition-delay: 0.26s; }
-.slide.is-active .anim:nth-child(5) { transition-delay: 0.33s; }
-.slide.is-active .anim:nth-child(6) { transition-delay: 0.40s; }
-.slide.is-active .anim:nth-child(7) { transition-delay: 0.47s; }
-.slide.is-active .anim:nth-child(8) { transition-delay: 0.54s; }
+.slide.is-active .anim {
+  opacity: 1;
+  transform: none;
+}
+.slide.is-active .anim:nth-child(2) { transition-delay: 0.05s; }
+.slide.is-active .anim:nth-child(3) { transition-delay: 0.10s; }
+.slide.is-active .anim:nth-child(4) { transition-delay: 0.15s; }
+.slide.is-active .anim:nth-child(5) { transition-delay: 0.20s; }
 
 /* ---------- chrome: progress, counter, controls ---------- */
 .chrome {
   position: fixed;
   z-index: 20;
   color: var(--ink-dim);
-  font-size: 13px;
-  letter-spacing: 0.04em;
+  font-family: var(--sans);
+  font-size: 12px;
+  letter-spacing: 0.02em;
 }
 .progress-track {
   position: fixed;
   left: 0;
   top: 0;
-  height: 3px;
+  height: 2px;
   width: 100%;
-  background: rgba(255, 255, 255, 0.06);
+  background: transparent;
   z-index: 30;
 }
 .progress-bar {
   height: 100%;
-  background: linear-gradient(90deg, var(--accent2), var(--accent), var(--accent3));
-  transition: width 0.4s ease;
+  background: var(--accent);
+  opacity: 0.5;
+  transition: width 0.35s ease;
 }
 .counter {
-  right: 22px;
-  bottom: 18px;
-  font-family: var(--mono);
+  right: 20px;
+  bottom: 16px;
+  font-family: var(--sans);
 }
 .counter b {
-  color: var(--ink);
+  color: var(--ink-soft);
   font-weight: 600;
 }
 .deck-title-tag {
-  left: 22px;
-  bottom: 18px;
+  left: 20px;
+  bottom: 16px;
   max-width: 50vw;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 .controls {
-  right: 22px;
+  right: 20px;
   top: 16px;
   display: flex;
-  gap: 8px;
+  gap: 6px;
 }
 .controls button {
-  background: var(--bg-panel);
-  border: 1px solid var(--line);
+  background: transparent;
+  border: 1px solid var(--line-strong);
   color: var(--ink-soft);
-  width: 34px;
-  height: 34px;
+  width: 32px;
+  height: 32px;
   border-radius: 9px;
   cursor: pointer;
-  font-size: 15px;
+  font-size: 14px;
   display: grid;
   place-items: center;
-  transition: all 0.15s ease;
+  transition: background 0.15s ease, border-color 0.15s ease;
 }
 .controls button:hover {
-  color: var(--ink);
-  border-color: var(--accent);
-  background: var(--bg-soft);
-}
-.hint {
-  left: 50%;
-  bottom: 16px;
-  transform: translateX(-50%);
-  font-size: 12px;
-  color: var(--ink-dim);
-  opacity: 0.6;
+  border-color: var(--ink-dim);
+  background: rgba(255, 255, 255, 0.06);
 }
 
 /* ---------- overview grid ---------- */
@@ -148,57 +133,58 @@
   position: fixed;
   inset: 0;
   z-index: 50;
-  background: rgba(7, 11, 22, 0.96);
-  padding: 48px;
+  background: rgba(22, 23, 25, 0.97);
+  padding: 44px;
   overflow-y: auto;
 }
 .overview h3 {
-  margin: 0 0 24px;
+  margin: 0 0 22px;
+  font-family: var(--sans);
   font-weight: 500;
+  font-size: 15px;
   color: var(--ink-soft);
 }
 .overview-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 18px;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
 }
 .ov-card {
   position: relative;
   aspect-ratio: 16 / 9;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  background: var(--bg-soft);
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  background: var(--paper);
   padding: 16px;
   cursor: pointer;
   overflow: hidden;
-  transition: all 0.15s ease;
+  transition: border-color 0.15s ease;
   text-align: left;
 }
 .ov-card:hover {
   border-color: var(--accent);
-  transform: translateY(-3px);
 }
 .ov-card.current {
   border-color: var(--accent);
-  box-shadow: 0 0 0 1px var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
 }
 .ov-card .ov-num {
-  font-family: var(--mono);
+  font-family: var(--sans);
   font-size: 11px;
   color: var(--accent);
 }
 .ov-card .ov-t {
   margin-top: 8px;
-  font-size: 16px;
+  font-size: 17px;
   color: var(--ink);
-  font-weight: 500;
   line-height: 1.25;
 }
 .ov-card .ov-kind {
   position: absolute;
   bottom: 12px;
   left: 16px;
-  font-size: 11px;
+  font-family: var(--sans);
+  font-size: 10px;
   color: var(--ink-dim);
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -209,35 +195,41 @@
    ============================================================ */
 
 .eyebrow {
-  font-size: 14px;
-  letter-spacing: 0.22em;
+  font-family: var(--sans);
+  font-size: 12px;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--accent);
   font-weight: 600;
-  margin-bottom: 18px;
+  margin-bottom: 16px;
 }
 
 h1.slide-title {
   font-family: var(--serif);
-  font-size: 58px;
-  line-height: 1.05;
+  font-size: 52px;
+  line-height: 1.08;
   margin: 0;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.005em;
   font-weight: 600;
+  color: var(--ink);
 }
 h2.slide-title {
   font-family: var(--serif);
-  font-size: 42px;
-  line-height: 1.1;
-  margin: 0 0 26px;
+  font-size: 38px;
+  line-height: 1.12;
+  margin: 0 0 22px;
   font-weight: 600;
-  letter-spacing: -0.01em;
+  color: var(--ink);
 }
 .lead {
   font-size: 22px;
   line-height: 1.5;
   color: var(--ink-soft);
-  max-width: 60ch;
+  max-width: 62ch;
+}
+.lead b {
+  color: var(--ink);
+  font-weight: 600;
 }
 
 /* Title slide */
@@ -245,62 +237,47 @@ h2.slide-title {
   justify-content: center;
 }
 .title-slide .credits {
-  margin-top: 40px;
+  margin-top: 30px;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 5px;
   color: var(--ink-soft);
   font-size: 19px;
 }
 .title-slide .credits .author {
-  font-size: 24px;
+  font-size: 23px;
   font-weight: 600;
-  color: #fff;
-  margin-bottom: 4px;
+  color: var(--ink);
+  margin-bottom: 2px;
 }
 .title-slide .credits .with {
-  color: var(--accent2);
-  margin-top: 10px;
+  font-style: italic;
 }
 .title-slide .credits .where {
-  color: var(--accent-soft);
-  font-weight: 500;
-  margin-top: 10px;
+  margin-top: 12px;
+  font-family: var(--sans);
+  font-size: 15px;
+  color: var(--ink-dim);
 }
 .title-rule {
-  width: 90px;
-  height: 4px;
+  width: 64px;
+  height: 2px;
   background: var(--accent);
-  border-radius: 3px;
-  margin: 28px 0;
-}
-
-/* Section divider */
-.section-slide {
-  justify-content: center;
-  background:
-    radial-gradient(800px 500px at 100% 0%, rgba(240, 180, 41, 0.08), transparent 60%),
-    var(--bg);
-}
-.section-slide .sec-num {
-  font-family: var(--mono);
-  font-size: 18px;
-  color: var(--accent);
-  margin-bottom: 12px;
+  margin: 24px 0;
 }
 
 /* Bullets */
 ul.bullets {
   list-style: none;
   padding: 0;
-  margin: 8px 0 0;
+  margin: 6px 0 0;
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 16px;
 }
 ul.bullets li {
   position: relative;
-  padding-left: 34px;
+  padding-left: 26px;
   font-size: 22px;
   line-height: 1.4;
   color: var(--ink);
@@ -308,41 +285,27 @@ ul.bullets li {
 ul.bullets li::before {
   content: "";
   position: absolute;
-  left: 4px;
-  top: 11px;
-  width: 9px;
-  height: 9px;
-  border-radius: 2px;
+  left: 2px;
+  top: 14px;
+  width: 12px;
+  height: 1px;
   background: var(--accent);
-  transform: rotate(45deg);
 }
 ul.bullets li b {
-  color: #fff;
+  font-weight: 600;
 }
 ul.bullets li .sub {
   display: block;
   font-size: 17px;
   color: var(--ink-soft);
-  margin-top: 4px;
+  margin-top: 3px;
 }
 
-/* Two-column */
-.cols {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 44px;
-  flex: 1;
-  align-content: start;
-}
-.cols.narrow-left {
-  grid-template-columns: 0.8fr 1.2fr;
-}
-
-/* Card grid */
+/* Card grid — flat, hairline-bordered */
 .card-grid {
   display: grid;
-  gap: 18px;
-  margin-top: 6px;
+  gap: 16px;
+  margin-top: 4px;
 }
 .card-grid.c2 { grid-template-columns: repeat(2, 1fr); }
 .card-grid.c3 { grid-template-columns: repeat(3, 1fr); }
@@ -351,46 +314,31 @@ ul.bullets li .sub {
 .card {
   background: var(--bg-soft);
   border: 1px solid var(--line);
+  border-top: 2px solid var(--accent);
   border-radius: 12px;
-  padding: 22px 22px 24px;
-  position: relative;
-  overflow: hidden;
-}
-.card::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0;
-  height: 100%;
-  width: 3px;
-  background: var(--accent);
-}
-.card.a2::before { background: var(--accent2); }
-.card.a3::before { background: var(--accent3); }
-.card .c-icon {
-  font-size: 26px;
-  margin-bottom: 12px;
+  padding: 18px 20px 20px;
 }
 .card h3 {
-  margin: 0 0 8px;
+  margin: 0 0 7px;
+  font-family: var(--serif);
   font-size: 19px;
-  color: #fff;
+  color: var(--ink);
   font-weight: 600;
 }
 .card p {
   margin: 0;
-  font-size: 16px;
+  font-size: 15px;
   line-height: 1.45;
   color: var(--ink-soft);
 }
 
-/* Iframe / embed slide */
+/* Embed / iframe slide */
 .embed-frame {
   flex: 1;
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-strong);
   border-radius: 12px;
   overflow: hidden;
-  background: var(--bg-soft);
+  background: #fff;
   position: relative;
   min-height: 0;
 }
@@ -400,9 +348,6 @@ ul.bullets li .sub {
   border: 0;
   display: block;
 }
-
-/* Render the embedded app at a larger logical viewport, then scale it down
-   so more of the UI fits inside the slide. --zoom = displayed scale factor. */
 .embed-frame.zoom iframe {
   --zoom: 0.65;
   width: calc(100% / var(--zoom));
@@ -411,8 +356,9 @@ ul.bullets li .sub {
   transform-origin: top left;
 }
 .embed-caption {
-  margin-top: 14px;
-  font-size: 15px;
+  margin-top: 12px;
+  font-family: var(--sans);
+  font-size: 14px;
   color: var(--ink-dim);
   display: flex;
   justify-content: space-between;
@@ -420,128 +366,20 @@ ul.bullets li .sub {
   gap: 16px;
 }
 
-/* Pills / tags */
-.pills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 8px;
-}
-.pill {
-  font-size: 14px;
-  padding: 7px 14px;
-  border-radius: 999px;
-  border: 1px solid var(--line);
-  background: var(--bg-soft);
-  color: var(--ink-soft);
-}
-.pill.hot {
-  border-color: rgba(240, 180, 41, 0.5);
-  color: var(--accent-soft);
-}
-
-/* Big stat row */
-.stat-row {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 28px;
-  margin-top: 10px;
-}
-.stat {
-  text-align: center;
-}
-.stat .num {
-  font-family: var(--serif);
-  font-size: 60px;
-  font-weight: 600;
-  color: var(--accent);
-  line-height: 1;
-}
-.stat .lbl {
-  margin-top: 10px;
-  color: var(--ink-soft);
-  font-size: 17px;
-}
-
-/* quote */
-.bigquote {
-  font-family: var(--serif);
-  font-size: 38px;
-  line-height: 1.3;
-  color: var(--ink);
-  max-width: 22ch;
-}
-.bigquote .mark {
-  color: var(--accent);
-}
-.attribution {
-  margin-top: 28px;
-  color: var(--ink-soft);
-  font-size: 19px;
-}
-
-/* link list */
-.linklist {
-  list-style: none;
-  padding: 0;
-  margin: 10px 0 0;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-.linklist li {
-  font-size: 20px;
-  display: flex;
-  align-items: baseline;
-  gap: 14px;
-}
-.linklist .ll-tag {
-  font-family: var(--mono);
-  font-size: 13px;
-  color: var(--accent);
-  min-width: 90px;
-}
-
-.fill {
-  flex: 1;
+.muted {
+  color: var(--ink-dim);
 }
 .center-text {
   text-align: center;
   align-items: center;
 }
-.muted {
-  color: var(--ink-dim);
-}
-
-/* Diagram: agent loop */
-.loop-diagram {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  flex-wrap: wrap;
-  margin-top: 20px;
-}
-.loop-node {
-  background: var(--bg-soft);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 18px 22px;
-  text-align: center;
-  min-width: 150px;
-}
-.loop-node .ln-icon { font-size: 24px; }
-.loop-node .ln-t { margin-top: 8px; font-weight: 600; color: #fff; font-size: 17px; }
-.loop-node .ln-s { font-size: 13px; color: var(--ink-dim); margin-top: 3px; }
-.loop-arrow { color: var(--accent); font-size: 24px; }
 
 kbd {
   font-family: var(--mono);
   font-size: 12px;
-  background: var(--bg-panel);
-  border: 1px solid var(--line);
-  border-bottom-width: 2px;
-  border-radius: 6px;
-  padding: 2px 7px;
+  background: var(--bg-soft);
+  border: 1px solid var(--line-strong);
+  border-radius: 3px;
+  padding: 1px 6px;
   color: var(--ink-soft);
 }

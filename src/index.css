@@ -1,21 +1,19 @@
 :root {
-  /* Palette — academic deep navy with warm gold accent */
-  --bg: #0b1020;
-  --bg-soft: #121a30;
-  --bg-panel: #16203a;
-  --ink: #eef2fb;
-  --ink-soft: #aeb8d4;
-  --ink-dim: #7c89ad;
-  --accent: #f0b429;
-  --accent-soft: #f7d774;
-  --accent2: #5ec8d8;
-  --accent3: #b18cf0;
-  --line: rgba(174, 184, 212, 0.18);
-  --good: #6fe09a;
+  /* Restrained palette — light ink on a calm dark surface, one muted accent */
+  --bg: #161719;        /* the mat the slide sits on */
+  --paper: #212327;     /* the slide surface */
+  --bg-soft: #2a2d32;   /* boxes / panels */
+  --ink: #e9e7e1;
+  --ink-soft: #b1aea6;
+  --ink-dim: #807d75;
+  --accent: #82a8cb;    /* soft muted blue, the only accent */
+  --accent-soft: #a0c0dc;
+  --line: #36393f;      /* hairline */
+  --line-strong: #494d54;
 
-  --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  --serif: "Charter", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
   --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --mono: "JetBrains Mono", "SF Mono", "Fira Code", ui-monospace, Menlo, monospace;
+  --mono: "JetBrains Mono", "SF Mono", ui-monospace, Menlo, monospace;
 
   color-scheme: dark;
 }
@@ -33,7 +31,7 @@ body,
 }
 
 body {
-  font-family: var(--sans);
+  font-family: var(--serif);
   background: var(--bg);
   color: var(--ink);
   overflow: hidden;
@@ -44,12 +42,11 @@ body {
 a {
   color: var(--accent-soft);
   text-decoration: none;
-  border-bottom: 1px solid rgba(247, 215, 116, 0.35);
-  transition: border-color 0.15s ease, color 0.15s ease;
+  border-bottom: 1px solid rgba(130, 168, 203, 0.35);
+  transition: border-color 0.15s ease;
 }
 a:hover {
-  color: #fff;
-  border-color: var(--accent);
+  border-color: var(--accent-soft);
 }
 
 code,
@@ -58,5 +55,5 @@ code,
 }
 
 ::selection {
-  background: rgba(240, 180, 41, 0.35);
+  background: rgba(130, 168, 203, 0.25);
 }

@@ -76,16 +76,16 @@ export const slides: Slide[] = [
           <b>access to tools</b>, and start experimenting in minutes.
         </p>
         <div className="card-grid c4">
-          <Card icon="📝" title="Custom instructions">
+          <Card title="Custom instructions">
             Define the agent's role and behavior with a plain-language system prompt.
           </Card>
-          <Card icon="🐍" title="Run scripts" accent={2}>
+          <Card title="Run scripts">
             Let the agent execute code to compute, analyze, and inspect results.
           </Card>
-          <Card icon="🌐" title="Fetch web content" accent={3}>
+          <Card title="Fetch web content">
             Pull in pages and data from the web as grounding for the conversation.
           </Card>
-          <Card icon="⚡" title="Rapid prototyping">
+          <Card title="Rapid prototyping">
             Swap instructions and tools on the fly to try out new agent designs fast.
           </Card>
         </div>

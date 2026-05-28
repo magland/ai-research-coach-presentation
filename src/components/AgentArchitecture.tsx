@@ -193,18 +193,16 @@ export default function AgentArchitecture() {
           const n = NODES[id];
           const active = activeNodes.has(id);
           const cx = n.x + n.w / 2;
+          const startY = n.y + n.h / 2 - (n.lines.length - 1) * 9 + 5;
           return (
             <g key={id} className={`aa-node ${active ? "is-active" : ""}`}>
-              <rect x={n.x} y={n.y} width={n.w} height={n.h} rx="14" />
-              <text className="aa-ic" x={cx} y={n.y + 30} textAnchor="middle">
-                {n.icon}
-              </text>
+              <rect x={n.x} y={n.y} width={n.w} height={n.h} rx="11" />
               {n.lines.map((ln, i) => (
                 <text
                   key={i}
                   className="aa-lbl"
                   x={cx}
-                  y={n.y + 52 + i * 17}
+                  y={startY + i * 18}
                   textAnchor="middle"
                 >
                   {ln}
