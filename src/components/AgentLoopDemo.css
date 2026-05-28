@@ -1,0 +1,104 @@
+.ald {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.ald-transcript {
+  flex: 1;
+  overflow-y: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg-soft);
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 0;
+}
+
+.ald-msg {
+  display: grid;
+  grid-template-columns: 30px 1fr;
+  gap: 12px;
+  animation: ald-in 0.35s ease;
+}
+@keyframes ald-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.ald-gutter {
+  display: flex;
+  justify-content: center;
+  padding-top: 2px;
+}
+.ald-ic {
+  font-size: 18px;
+}
+.ald-label {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+  margin-bottom: 3px;
+}
+.ald-text {
+  font-size: 17px;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+.ald-coach .ald-body {
+  background: rgba(240, 180, 41, 0.08);
+  border: 1px solid rgba(240, 180, 41, 0.3);
+  border-radius: 10px;
+  padding: 10px 14px;
+}
+.ald-goal .ald-text {
+  color: #fff;
+}
+
+.ald-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+}
+.ald-btn {
+  background: var(--accent);
+  color: #1a1205;
+  border: 0;
+  font-weight: 700;
+  font-size: 15px;
+  padding: 11px 20px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-family: var(--sans);
+  transition: transform 0.12s ease, filter 0.12s ease;
+}
+.ald-btn:hover:not(:disabled) {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+.ald-btn:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.ald-btn.ghost {
+  background: transparent;
+  color: var(--ink-soft);
+  border: 1px solid var(--line);
+}
+.ald-count {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--ink-dim);
+  margin-left: auto;
+}

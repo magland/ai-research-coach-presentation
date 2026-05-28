@@ -1,0 +1,72 @@
+.ma {
+  flex: 1;
+  position: relative;
+  min-height: 0;
+}
+
+/* connector layer */
+.ma-links {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+.ma-link {
+  stroke: var(--line);
+  stroke-width: 2;
+}
+
+/* relationship labels */
+.ma-edge-label {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+  background: var(--bg);
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(240, 180, 41, 0.35);
+  white-space: nowrap;
+}
+
+/* agent cards */
+.ma-node {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  width: 244px;
+  background: var(--bg-soft);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 16px 18px 18px;
+  text-align: center;
+}
+.ma-node.is-main {
+  width: 270px;
+  background: #1b2745;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent), 0 18px 50px -18px rgba(240, 180, 41, 0.35);
+}
+.ma-icon {
+  font-size: 30px;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+.ma-title {
+  font-size: 19px;
+  font-weight: 600;
+  color: #fff;
+}
+.ma-node.is-main .ma-title {
+  color: var(--accent-soft);
+}
+.ma-role {
+  margin-top: 6px;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--ink-soft);
+}

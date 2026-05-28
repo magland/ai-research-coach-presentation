@@ -1,0 +1,62 @@
+:root {
+  /* Palette — academic deep navy with warm gold accent */
+  --bg: #0b1020;
+  --bg-soft: #121a30;
+  --bg-panel: #16203a;
+  --ink: #eef2fb;
+  --ink-soft: #aeb8d4;
+  --ink-dim: #7c89ad;
+  --accent: #f0b429;
+  --accent-soft: #f7d774;
+  --accent2: #5ec8d8;
+  --accent3: #b18cf0;
+  --line: rgba(174, 184, 212, 0.18);
+  --good: #6fe09a;
+
+  --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: "JetBrains Mono", "SF Mono", "Fira Code", ui-monospace, Menlo, monospace;
+
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  height: 100%;
+  width: 100%;
+}
+
+body {
+  font-family: var(--sans);
+  background: var(--bg);
+  color: var(--ink);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+a {
+  color: var(--accent-soft);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(247, 215, 116, 0.35);
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+a:hover {
+  color: #fff;
+  border-color: var(--accent);
+}
+
+code,
+.mono {
+  font-family: var(--mono);
+}
+
+::selection {
+  background: rgba(240, 180, 41, 0.35);
+}
