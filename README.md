@@ -1,6 +1,6 @@
-# Anatomy of the Research Coach Agents
+# Origins of the AI Research Coach (ARC) Agents
 
-An interactive slide presentation for the talk **"Anatomy of the Research Coach Agents"** —
+An interactive slide presentation for the talk **"Origins of the AI Research Coach (ARC) Agents"** —
 Institute for Advanced Study, Princeton · May 29, 2026.
 
 Built with **React + Vite + TypeScript**. The whole deck is a single-page app: a fixed 16:9

@@ -6,14 +6,14 @@ import MultiAgent from "./components/MultiAgent";
 export const slides: Slide[] = [
   // 1 — Title
   {
-    title: "Anatomy of the Research Coach Agents",
+    title: "Origins of the AI Research Coach (ARC) Agents",
     kind: "Title",
     render: () => (
       <div className="slide-inner title-slide">
         <h1 className="slide-title anim">
-          Anatomy of the
+          Origins of the
           <br />
-          Research Coach Agents
+          AI Research Coach (ARC) Agents
         </h1>
         <div className="title-rule anim" />
         <div className="credits anim">
@@ -93,7 +93,64 @@ export const slides: Slide[] = [
     ),
   },
 
-  // 5 — ChatGeneral live (embedded)
+  // 5 — Walkthrough: getting started
+  {
+    title: "ChatGeneral — getting started",
+    kind: "Walkthrough",
+    render: () => (
+      <div className="slide-inner">
+        <div className="shot-caption anim">
+          <b>Getting started</b> — choose the agent's instructions
+        </div>
+        <div className="shot-frame anim">
+          <img
+            src={`${import.meta.env.BASE_URL}chatgeneral-screenshot-1.png`}
+            alt="ChatGeneral welcome screen: choose remote or local instructions"
+          />
+        </div>
+      </div>
+    ),
+  },
+
+  // 6 — Walkthrough: writing the instructions
+  {
+    title: "ChatGeneral — writing instructions",
+    kind: "Walkthrough",
+    render: () => (
+      <div className="slide-inner">
+        <div className="shot-caption anim">
+          <b>Writing the instructions</b> — a plain-language system prompt
+        </div>
+        <div className="shot-frame anim">
+          <img
+            src={`${import.meta.env.BASE_URL}chatgeneral-screenshot-2.png`}
+            alt="Editing local instructions in ChatGeneral"
+          />
+        </div>
+      </div>
+    ),
+  },
+
+  // 7 — Walkthrough: the agent in action
+  {
+    title: "ChatGeneral — in action",
+    kind: "Walkthrough",
+    render: () => (
+      <div className="slide-inner">
+        <div className="shot-caption anim">
+          <b>In action</b> — chat, run code, fetch URLs, view outputs
+        </div>
+        <div className="shot-frame anim">
+          <img
+            src={`${import.meta.env.BASE_URL}chatgeneral-screenshot-3.png`}
+            alt="ChatGeneral chat interface with assistant, tools, and outputs panel"
+          />
+        </div>
+      </div>
+    ),
+  },
+
+  // 8 — ChatGeneral live (embedded)
   {
     title: "ChatGeneral, live",
     kind: "Interactive",
@@ -115,6 +172,45 @@ export const slides: Slide[] = [
           <a href="https://magland.github.io/chatgeneral/" target="_blank" rel="noreferrer">
             magland.github.io/chatgeneral ↗
           </a>
+        </div>
+      </div>
+    ),
+  },
+
+  // 9 — Bring your own instructions
+  {
+    title: "Bring your own instructions",
+    kind: "Try it",
+    render: () => (
+      <div className="slide-inner">
+        <Eyebrow>Try it yourself</Eyebrow>
+        <h2 className="slide-title anim" style={{ marginBottom: 14 }}>
+          Bring your own instructions
+        </h2>
+        <p className="lead anim" style={{ fontSize: 19, marginBottom: 8 }}>
+          Point ChatGeneral at any <b>GitHub markdown file</b> with the{" "}
+          <code>?instructions=</code> parameter — that file becomes the agent's instructions.
+        </p>
+        <a
+          className="try-link anim"
+          href="https://magland.github.io/chatgeneral/?instructions=https://github.com/magland/guides/blob/main/assistants/assistant1.md"
+          target="_blank"
+          rel="noreferrer"
+        >
+          magland.github.io/chatgeneral/
+          <span className="tl-param">
+            ?instructions=https://github.com/magland/guides/blob/main/assistants/assistant1.md
+          </span>
+        </a>
+        <div className="card-grid c2">
+          <Card title="Instructions live in a markdown file">
+            Write the agent's role and behavior in plain markdown, version it on GitHub, and share
+            it as a simple link.
+          </Card>
+          <Card title="And they compose">
+            Those instructions can <b>refer to other markdown files</b> — so you can build modular,
+            reusable guides out of smaller pieces.
+          </Card>
         </div>
       </div>
     ),
